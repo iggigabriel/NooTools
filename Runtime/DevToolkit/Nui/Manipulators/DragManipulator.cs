@@ -6,9 +6,10 @@ namespace Noo.Nui
 {
     public class DragManipulator : PointerManipulator
     {
+        private const float MinVisibleSize = 32f;
         private readonly VisualElement dragTarget;
         private Vector2 startTargetPosition;
-
+        private Rect startWindowBounds;
         private Vector2 startPointerPosition;
         protected bool isActive;
         private int pointerId;
@@ -49,7 +50,10 @@ namespace Noo.Nui
             if (dragTarget != null && CanStartManipulation(e))
             {
                 startTargetPosition = new Vector2(dragTarget.resolvedStyle.left, dragTarget.resolvedStyle.top);
-                startPointerPosition = e.position;
+                var documentRoot = dragTarget.parent;
+                var windowRect = new Rect(Vector2.zero, dragTarget.layout.size);
+                startWindowBounds = dragTarget.ChangeCoordinatesTo(documentRoot, windowRect);
+                startPointerPosition = documentRoot.WorldToLocal(e.position);
                 pointerId = e.pointerId;
 
                 isActive = true;
@@ -61,10 +65,18 @@ namespace Noo.Nui
 
         protected void OnPointerMove(PointerMoveEvent e)
         {
-            if (!isActive || !target.HasPointerCapture(pointerId))
+            if (!isActive || e.pointerId != pointerId || !target.HasPointerCapture(pointerId))
                 return;
 
-            var diff = (Vector2)e.position - startPointerPosition;
+            var documentRoot = dragTarget.parent;
+            var bounds = documentRoot.contentRect;
+            var diff = documentRoot.WorldToLocal(e.position) - startPointerPosition;
+            float visibleWidth = Mathf.Min(MinVisibleSize, Mathf.Min(bounds.width, startWindowBounds.width));
+            float visibleHeight = Mathf.Min(MinVisibleSize, Mathf.Min(bounds.height, startWindowBounds.height));
+            diff.x = Mathf.Clamp(diff.x, bounds.xMin + visibleWidth - startWindowBounds.xMax,
+                bounds.xMax - visibleWidth - startWindowBounds.xMin);
+            diff.y = Mathf.Clamp(diff.y, bounds.yMin + visibleHeight - startWindowBounds.yMax,
+                bounds.yMax - visibleHeight - startWindowBounds.yMin);
 
             dragTarget.style.left = startTargetPosition.x + diff.x;
             dragTarget.style.top = startTargetPosition.y + diff.y;
