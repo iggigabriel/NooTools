@@ -146,6 +146,7 @@ namespace Noo.Tools
         public static Sdouble2 NormalizeFastest(Sdouble2 a) { Sdouble ooLen = Sdouble.FromRaw(SdMath.RSqrtFastest(SdMath.Mul(a.RawX, a.RawX) + SdMath.Mul(a.RawY, a.RawY))); return ooLen * a; }
 
         public static Sdouble Dot(Sdouble2 a, Sdouble2 b) { return Sdouble.FromRaw(SdMath.Mul(a.RawX, b.RawX) + SdMath.Mul(a.RawY, b.RawY)); }
+        public static Sdouble Cross(Sdouble2 a, Sdouble2 b) { return Sdouble.FromRaw(SdMath.Mul(a.RawX, b.RawY) - SdMath.Mul(a.RawY, b.RawX)); }
         public static Sdouble Distance(Sdouble2 a, Sdouble2 b) { return Length(a - b); }
         public static Sdouble DistanceFast(Sdouble2 a, Sdouble2 b) { return LengthFast(a - b); }
         public static Sdouble DistanceFastest(Sdouble2 a, Sdouble2 b) { return LengthFastest(a - b); }

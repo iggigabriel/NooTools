@@ -313,7 +313,7 @@ namespace Noo.Tools
         [MethodImpl(SfUtil.AggressiveInlining)]
         public static long Lerp(long a, long b, long t)
         {
-            return Mul(a, t) + Mul(b, One - t);
+            return Mul(a, One - t) + Mul(b, t);
         }
 
         [MethodImpl(SfUtil.AggressiveInlining)]
