@@ -21,14 +21,14 @@ namespace Noo.Nui
 
         public static event Action EveryUpdate
         {
-            add { AssertInstance(); EveryLateUpdateEvent += value; }
-            remove { EveryLateUpdateEvent -= value; }
+            add { AssertInstance(); EveryUpdateEvent += value; }
+            remove { EveryUpdateEvent -= value; }
         }
 
         public static event Action EveryLateUpdate
         {
-            add { AssertInstance(); EveryUpdateEvent += value; }
-            remove { EveryUpdateEvent -= value; }
+            add { AssertInstance(); EveryLateUpdateEvent += value; }
+            remove { EveryLateUpdateEvent -= value; }
         }
 
         public static event Action EveryFixedUpdate
