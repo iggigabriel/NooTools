@@ -21,6 +21,16 @@ namespace Noo.DevToolkit
         readonly static HashSet<MemberInfo> implementedMembers = new();
         internal readonly static Dictionary<DevHotkeyAttribute, CommandInfo> hotkeyInfos = new();
 
+        internal static void ResetStatics()
+        {
+            OnInitialize = null;
+            initialized = false;
+            commandInfos.Clear();
+            commandPages.Clear();
+            implementedMembers.Clear();
+            hotkeyInfos.Clear();
+        }
+
         internal readonly DtkCommandsPage rootVisualElement = new();
         readonly List<NuiDrawer> foundDrawers = new(); // Used for search filtering
         readonly NuiDrawer notFoundDrawer = new NuiTextDrawer("Couldn’t find any results", true);

@@ -14,6 +14,10 @@ namespace Noo.Nui
     {
         static readonly Dictionary<Type, List<object>> pools = new();
 
+        // Drops elements pooled in the previous play session when domain reload is disabled
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => pools.Clear();
+
         public static T Rent<T>() where T : class, new()
         {
             T item = default;

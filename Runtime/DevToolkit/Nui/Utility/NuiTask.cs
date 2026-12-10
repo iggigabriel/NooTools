@@ -88,6 +88,23 @@ namespace Noo.Nui
             }
         }
 
+        // Clears static state left over from the previous play session when domain reload is disabled
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            lock (locker)
+            {
+                delayedActions.Clear();
+                delayedActionsTemp.Clear();
+                cancelledActions.Clear();
+            }
+
+            EveryUpdateEvent = null;
+            EveryLateUpdateEvent = null;
+            EveryFixedUpdateEvent = null;
+            EveryEndOfFrameEvent = null;
+        }
+
         static void AssertInstance()
         {
             if (!instance)

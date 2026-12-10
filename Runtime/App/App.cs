@@ -26,6 +26,17 @@ namespace Noo.Tools
         public static bool IsLandscape => ScreenSize.x > ScreenSize.y;
         public static bool IsPortrait => ScreenSize.y > ScreenSize.x;
 
+        // Clears static state left over from the previous play session when domain reload is disabled
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            screenSize = null;
+            OnUpdate = null;
+            OnLateUpdate = null;
+            OnFixedUpdate = null;
+            OnScreenSizeChange = null;
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Initialize()
         {

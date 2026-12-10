@@ -12,6 +12,10 @@ namespace Noo.Nui
     {
         static readonly Dictionary<IPanel, Dictionary<Type, NuiSystem>> instances = new();
 
+        // Clears systems registered in the previous play session when domain reload is disabled
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => instances.Clear();
+
         public UIDocument Document { get; private set; }
         public IPanel Panel { get; private set; }
 
